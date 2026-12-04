@@ -7,46 +7,119 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;family=Roboto&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <!-- Header -->
-    <header id="home">
-        <img class="logo" src="images/SlimGymLogo.png" alt="SlimGymCentral">
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#how">How It Works</a>
-            <a href="#facilities">Facilities &amp; Classes</a>
-            <a href="#booking">Book a Session</a>
-            <a href="#about">About Us</a>
-            <a href="#portal">Member Portal</a>
-        </nav>
+<body id="home">
+    <header>
+        <div class="header-content">
+            <a href="#home">
+                <img class="logo" src="images/SlimGymLogo.png" alt="SlimGymCentral home">
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#how">How It Works</a>
+                <a href="#facilities">Facilities &amp; Classes</a>
+                <a href="#booking">Book a Session</a>
+                <a href="#about">About Us</a>
+                <a href="#portal">Member Portal</a>
+            </nav>
+        </div>
     </header>
+
     <main>
-        <!-- Hero -->
-        <section>
-            <h1>We pay you to show up.</h1>
-            <p>Train consistently. Earn attendance-based cash-back.</p>
-            <p><a class="button" href="#how">Learn More</a></p>
-            <img class="gym-photo" src="images/Gym.png" alt="A rack of dumbbells in the gym">
+        <!-- Hero: text on the left and gym photo on the right -->
+        <section class="hero">
+            <div>
+                <h1>We pay you to show up.</h1>
+                <p>Train consistently. Earn attendance-based cash-back.</p>
+                <a class="button" href="#how">Learn More</a>
+            </div>
+
+            <img class="gym-photo" src="images/Gym.png"
+                 alt="A rack of dumbbells in the gym">
         </section>
-        <!-- About -->
+
+        <!-- About: the button opens the separate About Us page -->
         <section id="about">
             <h2>About Us</h2>
-            <p>A premium gym helping students and working adults build healthy habits.</p>
+            <p>
+                SlimGymCentral is a premium gym for students and working adults
+                who want to build a regular workout habit. Whether you train
+                between classes or after work, you can earn cash-back for
+                eligible visits.
+            </p>
+            <a class="button" href="about.html" aria-label="Learn more about SlimGymCentral">
+                Learn More
+            </a>
         </section>
-        <!-- Highlights -->
+
+        <!-- Highlights: each navigation link leads to its own card -->
         <section>
             <h2>Our Highlights</h2>
-            <h3 id="how">How It Works</h3>
-            <p>Pay a monthly fee. Attend the gym. Earn cash-back for eligible visits.</p>
-            <p>The planned cash-back calculator will let you choose how many days you expect to attend and see your estimated monthly savings.</p>
-            <h3 id="facilities">Facilities &amp; Classes</h3>
-            <p>Premium training spaces and group classes. Details coming soon.</p>
-            <h3 id="booking">Book a Session</h3>
-            <p>Online class booking is planned.</p>
-            <h3 id="portal">Member Portal</h3>
-            <p>Attendance and reward tracking are planned.</p>
+
+            <div class="highlights">
+                <article class="card" id="how">
+                    <img src="images/attendance.png"
+                         alt="Visit tracker showing three completed check-ins">
+
+                    <div class="card-text">
+                        <h3>How It Works</h3>
+                        <p>
+                            Pay a monthly fee and check in when you train.
+                            Eligible visits earn cash-back. Our planned calculator
+                            will let you enter how many days you expect to visit
+                            and estimate your monthly savings.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card" id="facilities">
+                    <img src="images/Gym.png"
+                         alt="Dumbbells beside the gym's training area">
+
+                    <div class="card-text">
+                        <h3>Facilities &amp; Classes</h3>
+                        <p>
+                            Train at your own pace in the gym or work out with
+                            others in a group class. This section will include
+                            equipment details and class schedules so you can
+                            plan your visit.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card" id="booking">
+                    <img src="images/booking.png"
+                         alt="Session calendar with a selected training day">
+
+                    <div class="card-text">
+                        <h3>Book a Session</h3>
+                        <p>
+                            Plan a workout around a lecture or a work shift.
+                            Online booking is planned so you can choose a class
+                            and reserve a place. For now, email us if you have
+                            a question about a session.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card" id="portal">
+                    <img src="images/portal.png"
+                         alt="Bar chart showing gym attendance">
+
+                    <div class="card-text">
+                        <h3>Member Portal</h3>
+                        <p>
+                            The planned member portal will bring your attendance
+                            history and rewards together. You’ll be able to review
+                            your check-ins and see how eligible visits contribute
+                            to your cash-back.
+                        </p>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
+
     <footer>
         <p>Contact: <a href="mailto:s.tan.rodgedale@cmu.edu.ph">s.tan.rodgedale@cmu.edu.ph</a></p>
         <p>&copy; 2026 SlimGymCentral. Developed by Rodge Dale A. Tan.</p>
