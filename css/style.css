@@ -126,6 +126,10 @@ p {
     text-decoration: none;
 }
 
+.button[hidden] {
+    display: none;
+}
+
 /* Highlight cards */
 .highlights {
     display: grid;
@@ -189,7 +193,8 @@ p {
     color: #E7DFF5;
 }
 
-#demo-class {
+#demo-class,
+#demo-member {
     display: block;
     max-width: 100%;
     margin: 6px 0 12px;
@@ -213,11 +218,13 @@ p {
 
 .demo-form label,
 .demo-form input,
+.demo-form select,
 .demo-form textarea {
     display: block;
 }
 
 .demo-form input,
+.demo-form select,
 .demo-form textarea {
     width: 100%;
     margin: 4px 0 12px;
@@ -229,6 +236,7 @@ p {
     resize: vertical;
 }
 
+#member-name,
 .demo-entry {
     overflow-wrap: anywhere;
 }

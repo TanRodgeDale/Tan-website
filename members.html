@@ -6,6 +6,7 @@
     <title>Member Portal | SlimGymCentral</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;family=Roboto&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/membership.js" defer></script>
     <script src="js/member-portal.js" defer></script>
 </head>
 <body>
@@ -22,6 +23,7 @@
                 <a href="#class-booking">Book a Session</a>
                 <a href="about.html">About Us</a>
                 <a href="members.html" aria-current="page">Member Portal</a>
+                <a href="membership.html">Membership</a>
             </nav>
         </div>
     </header>
@@ -46,11 +48,14 @@
                 <button class="button" type="submit">Sign In</button>
             </form>
 
+            <p><a href="membership.html">Create a demo membership</a></p>
+
             <div id="member-dashboard" hidden>
                 <h2 id="member-name" tabindex="-1"></h2>
+                <p>Active demo plan <strong id="member-plan"></strong></p>
                 <p>
                     Demo rewards: ₱50 per eligible visit, one per day in
-                    Philippine time, up to ₱500 per month on a ₱1,000 plan.
+                    Philippine time, up to ₱500 per month.
                 </p>
                 <p>Cash-back this month <strong id="reward-balance"></strong></p>
                 <p>Net monthly cost <strong id="member-net-cost"></strong></p>

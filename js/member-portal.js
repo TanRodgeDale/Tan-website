@@ -1,7 +1,8 @@
-const profiles = new Map([
+const seededProfiles = [
     ['ari', { name: 'Ari Reyes', sampleDaysAgo: [1, 3] }],
     ['niko', { name: 'Niko Santos', sampleDaysAgo: [2] }]
-]);
+];
+const profiles = new Map(seededProfiles);
 const sessionKey = 'slimgym.demo.member';
 const classSchedule = [
     { id: 'strength', name: 'Beginner Strength', weekday: 1, time: '17:30', seats: 1 },
@@ -10,7 +11,6 @@ const classSchedule = [
 ];
 const reservationPrefix = 'slimgym.demo.reservations.';
 const presencePrefix = 'slimgym.demo.presence.';
-const monthlyFee = 1000;
 const rewardPerVisit = 50;
 const monthlyRewardCap = 500;
 const gymDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Manila', dateStyle: 'short' });
@@ -22,16 +22,11 @@ const sessionLabel = new Intl.DateTimeFormat('en-PH', {
     hour: 'numeric',
     minute: '2-digit'
 });
-const pesos = new Intl.NumberFormat('en-PH', {
-    style: 'currency',
-    currency: 'PHP',
-    maximumFractionDigits: 0
-});
-
 const signInForm = document.querySelector('#member-sign-in');
 const profileSelect = document.querySelector('#demo-member');
 const dashboard = document.querySelector('#member-dashboard');
 const memberName = document.querySelector('#member-name');
+const memberPlan = document.querySelector('#member-plan');
 const balance = document.querySelector('#reward-balance');
 const netCost = document.querySelector('#member-net-cost');
 const visitList = document.querySelector('#member-visits');
@@ -43,8 +38,31 @@ const bookingForm = document.querySelector('#class-booking-form');
 const classSelect = document.querySelector('#demo-class');
 const bookingStatus = document.querySelector('#booking-status');
 
-for (const [id, profile] of profiles) {
-    profileSelect.add(new Option(profile.name, id));
+function refreshProfiles() {
+    const selected = profileSelect.value;
+    profiles.clear();
+    for (const [id, profile] of seededProfiles) {
+        profiles.set(id, profile);
+    }
+
+    for (let index = 0; index < localStorage.length; index++) {
+        const key = localStorage.key(index);
+        if (key?.startsWith(membershipPrefix)) {
+            const id = key.slice(membershipPrefix.length);
+            const membership = readDemoMembership(id);
+            if (membership) {
+                profiles.set(id, { ...membership, sampleDaysAgo: [] });
+            }
+        }
+    }
+
+    profileSelect.replaceChildren(new Option('Choose a profile', ''));
+    for (const [id, profile] of profiles) {
+        profileSelect.add(new Option(profile.name, id));
+    }
+    if (profiles.has(selected)) {
+        profileSelect.value = selected;
+    }
 }
 
 function visitsKey(member) {
@@ -112,9 +130,12 @@ function showDashboard(member, visits) {
     const eligibleDays = new Set(visits.filter(date => date.startsWith(month)));
     const cashBack = Math.min(eligibleDays.size * rewardPerVisit, monthlyRewardCap);
 
-    memberName.textContent = profiles.get(member).name;
-    balance.textContent = pesos.format(cashBack);
-    netCost.textContent = pesos.format(monthlyFee - cashBack);
+    const profile = profiles.get(member);
+    const planId = profile.planId ?? 'standard';
+    memberName.textContent = profile.name;
+    memberPlan.textContent = describePlan(planId);
+    balance.textContent = demoMoney.format(cashBack);
+    netCost.textContent = demoMoney.format(demoPlans.get(planId).monthlyFee - cashBack);
     visitList.replaceChildren();
     for (const visit of [...new Set(visits)].sort().reverse()) {
         const item = document.createElement('li');
@@ -152,6 +173,7 @@ document.querySelector('#member-sign-out').addEventListener('click', () => {
         sessionStorage.removeItem(sessionKey);
         dashboard.hidden = true;
         memberName.textContent = '';
+        memberPlan.textContent = '';
         balance.textContent = '';
         netCost.textContent = '';
         visitList.replaceChildren();
@@ -265,7 +287,11 @@ bookingForm.addEventListener('submit', async event => {
 
 window.addEventListener('storage', event => {
     try {
-        if (event.key === null || event.key.startsWith(presencePrefix)) {
+        const membershipChanged = event.key === null || event.key.startsWith(membershipPrefix);
+        if (membershipChanged) {
+            refreshProfiles();
+        }
+        if (membershipChanged || event.key.startsWith(presencePrefix)) {
             refreshOccupancy();
         }
         const member = sessionStorage.getItem(sessionKey);
@@ -279,6 +305,7 @@ window.addEventListener('storage', event => {
 
 signInForm.hidden = false;
 try {
+    refreshProfiles();
     refreshOccupancy();
     const member = sessionStorage.getItem(sessionKey);
     if (profiles.has(member)) {
