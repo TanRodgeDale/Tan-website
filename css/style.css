@@ -189,6 +189,18 @@ p {
     color: #E7DFF5;
 }
 
+#eligible-visits {
+    display: block;
+    width: min(100%, 24rem);
+    margin: 12px 0;
+    accent-color: #00FF00;
+}
+
+#cash-back-estimate {
+    display: block;
+    font-weight: bold;
+}
+
 footer {
     padding: 18px 4%;
     background: #303330;

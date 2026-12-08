@@ -6,6 +6,7 @@
     <title>SlimGymCentral</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;family=Roboto&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/cash-back.js" defer></script>
 </head>
 <body id="home">
     <header>
@@ -65,10 +66,10 @@
                         <h3>How It Works</h3>
                         <p>
                             Pay a monthly fee and check in when you train.
-                            Eligible visits earn cash-back. Our planned calculator
-                            will let you enter how many days you expect to visit
-                            and estimate your monthly savings.
+                            Eligible visits earn cash-back. Use the calculator
+                            to estimate your monthly savings.
                         </p>
+                        <a class="button" href="#cash-back">Estimate Cash-back</a>
                     </div>
                 </article>
 
@@ -118,6 +119,23 @@
                     </div>
                 </article>
             </div>
+        </section>
+        <section id="cash-back">
+            <h2>Cash-back Calculator</h2>
+            <p id="cash-back-rules">
+                Demo pricing and rewards: a <data id="monthly-fee" value="1000">₱1,000</data>
+                monthly fee, <data id="reward-per-visit" value="50">₱50</data> per eligible
+                visit, and a <data id="reward-cap" value="500">₱500</data> monthly cash-back cap.
+                Up to one visit per day earns cash-back.
+            </p>
+
+            <div id="cash-back-controls" hidden>
+                <label for="eligible-visits">Expected eligible visits this month</label>
+                <input id="eligible-visits" type="range" min="0" max="31" step="1" value="0"
+                       aria-describedby="cash-back-rules">
+                <output id="cash-back-estimate" for="eligible-visits"></output>
+            </div>
+            <noscript>Enable JavaScript to use the calculator.</noscript>
         </section>
     </main>
 
