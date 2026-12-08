@@ -207,6 +207,36 @@ p {
     font-weight: bold;
 }
 
+.demo-form {
+    max-width: 32rem;
+}
+
+.demo-form label,
+.demo-form input,
+.demo-form textarea {
+    display: block;
+}
+
+.demo-form input,
+.demo-form textarea {
+    width: 100%;
+    margin: 4px 0 12px;
+    padding: 8px;
+    font: inherit;
+}
+
+.demo-form textarea {
+    resize: vertical;
+}
+
+.demo-entry {
+    overflow-wrap: anywhere;
+}
+
+.demo-entry p {
+    white-space: pre-wrap;
+}
+
 footer {
     padding: 18px 4%;
     background: #303330;
