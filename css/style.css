@@ -189,6 +189,12 @@ p {
     color: #E7DFF5;
 }
 
+#demo-class {
+    display: block;
+    max-width: 100%;
+    margin: 6px 0 12px;
+}
+
 #eligible-visits {
     display: block;
     width: min(100%, 24rem);
